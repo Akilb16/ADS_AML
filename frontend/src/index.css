@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Auth UI Customization */
+.auth-container {
+  width: 100%;
+}
+
+.auth-button {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.auth-input {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Supabase Auth UI overrides */
+.supabase-auth-ui_ui-button {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.supabase-auth-ui_ui-input {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  transition: all 0.2s ease !important;
+}
+
+.supabase-auth-ui_ui-label {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-weight: 500 !important;
+}
+
+.supabase-auth-ui_ui-anchor {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Print styles for A4 format */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  
+  body {
+    font-family: 'Inter', Arial, sans-serif !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: #000 !important;
+    background: white !important;
+  }
+  
+  .printable-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    background: white !important;
+    color: #000 !important;
+    page-break-inside: avoid;
+  }
+  
+  .printable-content * {
+    color: #000 !important;
+    background: white !important;
+    box-shadow: none !important;
+    border-color: #000 !important;
+  }
+  
+  .printable-content .bg-gradient-to-r,
+  .printable-content .bg-gradient-to-br,
+  .printable-content .bg-white {
+    background: white !important;
+  }
+  
+  .printable-content h1,
+  .printable-content h2,
+  .printable-content h3,
+  .printable-content h4 {
+    color: #000 !important;
+    font-weight: bold !important;
+    margin-bottom: 8px !important;
+    page-break-after: avoid;
+  }
+  
+  .printable-content table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-bottom: 15px !important;
+    page-break-inside: avoid;
+  }
+  
+  .printable-content td,
+  .printable-content th {
+    border: 1px solid #000 !important;
+    padding: 6px !important;
+    text-align: left !important;
+    font-size: 10px !important;
+  }
+  
+  .printable-content .grid {
+    display: block !important;
+  }
+  
+  .printable-content .grid > div {
+    display: block !important;
+    margin-bottom: 5px !important;
+  }
+  
+  /* Hide interactive elements */
+  .printable-content button,
+  .printable-content .hover\\:scale-\\[1\\.02\\],
+  .printable-content .transition-all,
+  .printable-content .hover\\:shadow-xl {
+    display: none !important;
+  }
+  
+  /* Ensure sections don't break across pages */
+  .printable-content > div {
+    page-break-inside: avoid;
+    margin-bottom: 20px !important;
+  }
+}
+.supabase-auth-ui_ui-message {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
