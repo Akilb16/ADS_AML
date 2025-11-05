@@ -68,7 +68,7 @@ class Subscription(Base):
     cra_used = Column(Integer, default=0)
     
     # Metadata
-    metadata = Column(JSON)
+    extra_metadata = Column("metadata", JSON)
     
     # Relationships
     user = relationship("User", back_populates="subscriptions")
@@ -121,7 +121,7 @@ class Payment(Base):
     # Payment metadata
     payment_type = Column(String)  # 'subscription' or 'addon'
     plan_or_addon = Column(String)  # 'pro', 'premium', 'goaml', etc.
-    metadata = Column(JSON)
+    extra_metadata = Column("metadata", JSON)
     
     # Timestamps
     created_at = Column(DateTime, default=datetime.utcnow)
@@ -154,7 +154,7 @@ class UsageLog(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
     
     # Metadata
-    metadata = Column(JSON)
+    extra_metadata = Column("metadata", JSON)
     
     # Relationships
     user = relationship("User", back_populates="usage_logs")
@@ -181,7 +181,7 @@ class Addon(Base):
     notes = Column(String)
     
     # Metadata
-    metadata = Column(JSON)
+    extra_metadata = Column("metadata", JSON)
     
     def __repr__(self):
         return f"<Addon(id={self.id}, type={self.addon_type}, status={self.status})>"
